@@ -1,22 +1,96 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 
   <head>
+    <!-- Charset et viewport -->
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>AURA — Intelligence Émotionnelle & Relationnelle</title>    
-    <!-- THIS IS THE START OF A COMMENT BLOCK, BLOCK TO BE DELETED: Google Fonts here, example:
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, viewport-fit=cover" />
+    
+    <!-- Titre et description -->
+    <title>AURA — Intelligence Émotionnelle & Relationnelle</title>
+    <meta name="description" content="Analysez vos dynamiques émotionnelles et relationnelles avec l'IA. Visualisez votre profil psycho-émotionnel en 3D." />
+    <meta name="keywords" content="émotions, relations, IA, analyse, profil, psychologie" />
+    <meta name="author" content="AURA" />
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#080B14" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="AURA" />
+    <meta name="application-name" content="AURA" />
+    
+    <!-- Manifest PWA -->
+    <link rel="manifest" href="/manifest.json" />
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="192x192" href="https://d2xsxph8kpxj0f.cloudfront.net/310519663428967056/Xd4JFxa4ce5VRzKEpXB7Uo/aura-icon-192-ZDcJpxXXXhdntwEfn63ApD.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="https://d2xsxph8kpxj0f.cloudfront.net/310519663428967056/Xd4JFxa4ce5VRzKEpXB7Uo/aura-icon-512-UX2q5Z5cuvdAKXknCA9NVr.png" />
+    <link rel="apple-touch-icon" href="https://d2xsxph8kpxj0f.cloudfront.net/310519663428967056/Xd4JFxa4ce5VRzKEpXB7Uo/aura-icon-192-ZDcJpxXXXhdntwEfn63ApD.png" />
+    
+    <!-- Open Graph (réseaux sociaux) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://aura-app.com" />
+    <meta property="og:title" content="AURA — Intelligence Émotionnelle & Relationnelle" />
+    <meta property="og:description" content="Analysez vos dynamiques émotionnelles et relationnelles avec l'IA." />
+    <meta property="og:image" content="https://d2xsxph8kpxj0f.cloudfront.net/310519663428967056/Xd4JFxa4ce5VRzKEpXB7Uo/aura-icon-512-UX2q5Z5cuvdAKXknCA9NVr.png" />
+    <meta property="og:site_name" content="AURA" />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AURA — Intelligence Émotionnelle & Relationnelle" />
+    <meta name="twitter:description" content="Analysez vos dynamiques émotionnelles et relationnelles avec l'IA." />
+    <meta name="twitter:image" content="https://d2xsxph8kpxj0f.cloudfront.net/310519663428967056/Xd4JFxa4ce5VRzKEpXB7Uo/aura-icon-512-UX2q5Z5cuvdAKXknCA9NVr.png" />
+    
+    <!-- Mobile-specific meta tags -->
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="format-detection" content="email=no" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    
+    <!-- Capacitor (pour conversion APK Android) -->
+    <script src="https://cdn.jsdelivr.net/npm/@capacitor/core/dist/capacitor.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@capacitor/app/dist/plugin.js"></script>
+    
+    <!-- Google Fonts (Syne + Inter) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    THIS IS THE END OF A COMMENT BLOCK, BLOCK TO BE DELETED -->
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    
+    <!-- Styles -->
+    <style>
+      /* Prévention du zoom sur double-tap (mobile) */
+      html {
+        touch-action: manipulation;
+      }
+      
+      /* Safe area pour notch/encoche */
+      body {
+        padding-top: max(env(safe-area-inset-top), 0);
+        padding-left: max(env(safe-area-inset-left), 0);
+        padding-right: max(env(safe-area-inset-right), 0);
+        padding-bottom: max(env(safe-area-inset-bottom), 0);
+      }
+    </style>
   </head>
 
   <body>
     <div id="root"></div>
+    
+    <!-- Application principale -->
     <script type="module" src="/src/main.tsx"></script>
+    
+    <!-- Service Worker (PWA) -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/service-worker.js').catch((err) => {
+            console.error('Service Worker registration failed:', err);
+          });
+        });
+      }
+    </script>
+    
+    <!-- Analytics (Umami) -->
     <script
       defer
       src="%VITE_ANALYTICS_ENDPOINT%/umami"

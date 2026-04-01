@@ -1,0 +1,95 @@
+{
+  "name": "AURA — Intelligence Émotionnelle & Relationnelle",
+  "short_name": "AURA",
+  "description": "Analyse vos dynamiques émotionnelles et relationnelles avec l'IA. Visualisez votre profil psycho-émotionnel en 3D.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#080B14",
+  "background_color": "#080B14",
+  "categories": ["productivity", "utilities"],
+  "screenshots": [
+    {
+      "src": "https://d2xsxph8kpxj0f.cloudfront.net/310519663428967056/Xd4JFxa4ce5VRzKEpXB7Uo/aura-icon-192-ZDcJpxXXXhdntwEfn63ApD.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "https://d2xsxph8kpxj0f.cloudfront.net/310519663428967056/Xd4JFxa4ce5VRzKEpXB7Uo/aura-icon-512-UX2q5Z5cuvdAKXknCA9NVr.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "wide"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://d2xsxph8kpxj0f.cloudfront.net/310519663428967056/Xd4JFxa4ce5VRzKEpXB7Uo/aura-icon-192-ZDcJpxXXXhdntwEfn63ApD.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://d2xsxph8kpxj0f.cloudfront.net/310519663428967056/Xd4JFxa4ce5VRzKEpXB7Uo/aura-icon-192-ZDcJpxXXXhdntwEfn63ApD.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "https://d2xsxph8kpxj0f.cloudfront.net/310519663428967056/Xd4JFxa4ce5VRzKEpXB7Uo/aura-icon-512-UX2q5Z5cuvdAKXknCA9NVr.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://d2xsxph8kpxj0f.cloudfront.net/310519663428967056/Xd4JFxa4ce5VRzKEpXB7Uo/aura-icon-512-UX2q5Z5cuvdAKXknCA9NVr.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Analyser une conversation",
+      "short_name": "Analyser",
+      "description": "Lancez une nouvelle analyse de conversation",
+      "url": "/analyze",
+      "icons": [
+        {
+          "src": "https://d2xsxph8kpxj0f.cloudfront.net/310519663428967056/Xd4JFxa4ce5VRzKEpXB7Uo/aura-icon-192-ZDcJpxXXXhdntwEfn63ApD.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Mon Aura",
+      "short_name": "Aura",
+      "description": "Visualisez votre profil émotionnel",
+      "url": "/dashboard",
+      "icons": [
+        {
+          "src": "https://d2xsxph8kpxj0f.cloudfront.net/310519663428967056/Xd4JFxa4ce5VRzKEpXB7Uo/aura-icon-192-ZDcJpxXXXhdntwEfn63ApD.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "share_target": {
+    "action": "/share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "screenshot",
+          "accept": ["image/*"]
+        }
+      ]
+    }
+  },
+  "prefer_related_applications": false
+}

@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "buildCommand": "pnpm build",
+  "outputDirectory": "dist",
+  "framework": "vite",
+  "env": {
+    "VITE_APP_ID": "@VITE_APP_ID",
+    "VITE_OAUTH_PORTAL_URL": "@VITE_OAUTH_PORTAL_URL",
+    "VITE_FRONTEND_FORGE_API_URL": "@VITE_FRONTEND_FORGE_API_URL",
+    "VITE_FRONTEND_FORGE_API_KEY": "@VITE_FRONTEND_FORGE_API_KEY",
+    "VITE_ANALYTICS_ENDPOINT": "@VITE_ANALYTICS_ENDPOINT",
+    "VITE_ANALYTICS_WEBSITE_ID": "@VITE_ANALYTICS_WEBSITE_ID"
+  },
+  "functions": {
+    "server/_core/index.ts": {
+      "runtime": "nodejs20.x",
+      "memory": 1024,
+      "maxDuration": 60,
+      "environment": {
+        "DATABASE_URL": "@DATABASE_URL",
+        "JWT_SECRET": "@JWT_SECRET",
+        "OAUTH_SERVER_URL": "@OAUTH_SERVER_URL",
+        "OWNER_OPEN_ID": "@OWNER_OPEN_ID",
+        "OWNER_NAME": "@OWNER_NAME",
+        "BUILT_IN_FORGE_API_URL": "@BUILT_IN_FORGE_API_URL",
+        "BUILT_IN_FORGE_API_KEY": "@BUILT_IN_FORGE_API_KEY"
+      }
+    }
+  },
+  "regions": ["cdg1"],
+  "routes": [
+    {
+      "src": "/api/trpc/(.*)",
+      "dest": "/server/_core/index.ts",
+      "methods": ["GET", "POST", "OPTIONS"]
+    },
+    {
+      "src": "/api/oauth/(.*)",
+      "dest": "/server/_core/index.ts",
+      "methods": ["GET", "POST"]
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/dist/index.html"
+    }
+  ]
+}

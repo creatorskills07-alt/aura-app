@@ -1,0 +1,12 @@
+.git
+.gitignore
+README.md
+README_DEPLOY.md
+todo.md
+node_modules
+.env.local
+.env.*.local
+*.log
+.DS_Store
+drizzle/migrations
+.manus-logs
