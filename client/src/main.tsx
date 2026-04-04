@@ -37,10 +37,13 @@ queryClient.getMutationCache().subscribe(event => {
   }
 });
 
+const apiUrl = import.meta.env.VITE_API_URL || window.location.origin;
+const trpcUrl = new URL("/api/trpc", apiUrl).toString();
+
 const trpcClient = trpc.createClient({
   links: [
     httpBatchLink({
-      url: "/api/trpc",
+      url: trpcUrl,
       transformer: superjson,
       fetch(input, init) {
         return globalThis.fetch(input, {
@@ -51,6 +54,9 @@ const trpcClient = trpc.createClient({
     }),
   ],
 });
+
+console.log("[tRPC] API URL:", apiUrl);
+console.log("[tRPC] tRPC URL:", trpcUrl);
 
 createRoot(document.getElementById("root")!).render(
   <trpc.Provider client={trpcClient} queryClient={queryClient}>
