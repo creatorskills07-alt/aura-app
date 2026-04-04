@@ -71,14 +71,14 @@ export default function Landing() {
             className="space-y-6"
           >
             <motion.h1
-              className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight text-aura-text"
+              className="text-7xl font-bold leading-tight text-aura-text"
               variants={fadeInUp}
             >
               Découvrez votre <span className="text-aura-primary">Aura</span> émotionnelle
             </motion.h1>
 
             <motion.p
-              className="text-lg md:text-xl text-aura-muted max-w-lg"
+              className="text-xl text-aura-muted max-w-lg"
               variants={fadeInUp}
             >
               Analysez vos dynamiques relationnelles avec l'IA. Comprenez vos émotions, améliorez vos relations.
@@ -184,7 +184,7 @@ export default function Landing() {
             viewport={{ once: true }}
             className="text-center space-y-4"
           >
-            <h2 className="text-4xl md:text-5xl font-bold text-aura-text">Comment ça marche</h2>
+            <h2 className="text-5xl font-bold text-aura-text">Comment ça marche</h2>
             <p className="text-lg text-aura-muted max-w-2xl mx-auto">
               Trois étapes simples pour découvrir votre profil émotionnel unique
             </p>
@@ -241,7 +241,7 @@ export default function Landing() {
             viewport={{ once: true }}
             className="text-center space-y-4"
           >
-            <h2 className="text-4xl md:text-5xl font-bold text-aura-text">Tarification simple</h2>
+            <h2 className="text-5xl font-bold text-aura-text">Tarification simple</h2>
             <p className="text-lg text-aura-muted max-w-2xl mx-auto">
               Accès gratuit ou premium illimité
             </p>
@@ -339,7 +339,7 @@ export default function Landing() {
             viewport={{ once: true }}
             className="space-y-4"
           >
-            <h2 className="text-4xl md:text-5xl font-bold text-aura-text">
+            <h2 className="text-5xl font-bold text-aura-text">
               Prêt à découvrir votre Aura ?
             </h2>
             <p className="text-lg text-aura-muted max-w-2xl mx-auto">
