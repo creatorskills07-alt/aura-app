@@ -45,7 +45,8 @@ function Router() {
   return (
     <Switch>
       {/* Public routes */}
-      <Route path={"/"} component={Landing} />
+      <Route path={"\\"} component={Landing} />
+      <Route path={"/auth"} component={Auth} />
       <Route path={"/auth/:action"} component={Auth} />
 
       {/* Protected routes */}
